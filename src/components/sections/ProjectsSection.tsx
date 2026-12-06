@@ -26,8 +26,26 @@ const PASTEL_ROTATION = [
   },
 ];
 
-function getPipelineDetails(type: Project["visualType"]) {
+interface PipelineDetails {
+  header: string;
+  meta: string;
+  code: string;
+}
+
+function getPipelineDetails(type: Project["visualType"]): PipelineDetails {
   switch (type) {
+    case "log-pipeline":
+      return {
+        header: "HYBRID_LOG_ROUTER // 3-TIER",
+        meta: "Tiers: Regex Rules -> Sentence-Transformers -> Groq LLM  ·  FastAPI",
+        code: "$ uvicorn server:app --reload\n[ROUTER] Tier 2 Embedding Match  |  Served via FastAPI",
+      };
+    case "resume-match":
+      return {
+        header: "RESUMEMATCH_AI // CHATGROQ",
+        meta: "Pipeline: pdfplumber + LangChain + ChatGroq  ·  Streamlit UI",
+        code: "$ streamlit run app.py\n[ANALYSIS] Match score, missing skills & feedback generated",
+      };
     case "cnn-foliage":
       return {
         header: "PATHOLOGY_CLASSIFIER // CONV2D",
