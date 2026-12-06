@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1F1727;
+  --foreground: #F3E9DC;
+  --primary-glow: #B7D3B0;
+  --secondary-glow: #C6B6F0;
+  --accent-cyan: #F4B8A0;
+  --space-dark: #1F1727;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --color-neural-cyan: #B7D3B0;
+  --color-neural-blue: #F4B8A0;
+  --color-neural-violet: #C6B6F0;
+  --color-neural-dark: #1F1727;
+  --color-neural-card: #1F1727;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #1F1727;
+  color: #F3E9DC;
+  overflow-x: hidden;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scroll-behavior: smooth;
+}
+
+/* Flat Editorial Panels (no neon/glow) */
+.glass-panel {
+  background: #1F1727;
+  border: 1px solid rgba(243, 233, 220, 0.16);
+}
+
+.glass-panel-glow {
+  background: #1F1727;
+  border: 1px solid rgba(198, 182, 240, 0.3);
+}
+
+.glass-panel-violet {
+  background: #1F1727;
+  border: 1px solid rgba(198, 182, 240, 0.25);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1F1727;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 182, 240, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 182, 240, 0.6);
+}
+
+/* Pulse animation */
+@keyframes synapse-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.animate-synapse-pulse {
+  animation: synapse-pulse 3s ease-in-out infinite;
+}
+
+/* Hero Atelier Board Surface & Utilities */
+.hero-board-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 233, 220, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 233, 220, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes hero-ring-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-resume-ring {
+  animation: hero-ring-rotate 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-resume-ring {
+    animation: none;
+  }
+}
